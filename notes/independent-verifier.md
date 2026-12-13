@@ -12,11 +12,13 @@ python3 -m unittest discover -s tests -v
 python3 tools/verifier_preflight.py /path/to/proposed-certificate.json
 ```
 
-Exit 1 means malformed input. Exit 2 means the input passed basic checks but the
-proof was not verified. There is no success exit. A certificate's claimed result
-and Krawczyk image are never trusted. Tests show that shifted boxes, changed
-positive masses and changed positive periods cannot acquire a verified result
-merely by passing these structural checks.
+Exit 1 means malformed input or a mismatch against optional `--expected`
+reference values. Exit 2 means the input passed basic checks (and any supplied
+reference bounds) but the proof was not verified. There is no success exit. A
+certificate's claimed result and Krawczyk image are never trusted. Tests verify
+that a shifted box, changed mass, or wrong period fails closed against trusted
+expected bounds; dynamical corruption rejection via independent flow and
+derivative integration remains deferred to the integration component.
 
 The next component must parse a fixed, documented physical model, reconstruct
 its shooting equations, and integrate them with independent validated arithmetic
